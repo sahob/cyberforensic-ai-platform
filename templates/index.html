@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Таҳлил | CyberForensic AI Platform{% endblock %}
+{% block content %}
+<section class="hero card">
+    <div>
+        <p class="eyebrow">AI асосида рақамли криминалистика</p>
+        <h1>Лог-файлни юкланг ва кибер жиноят изларини автоматик таҳлил қилинг</h1>
+        <p class="lead">
+            Платформа файлни SHA-256 хешлайди, шубҳали индикаторларни аниқлайди,
+            хавф даражасини ҳисоблайди ва OpenAI ёрдамида эксперт хулосасини шакллантиради.
+        </p>
+    </div>
+    <div class="upload-box">
+        <form action="/analyze" method="post" enctype="multipart/form-data">
+            <label for="file">LOG, TXT, CSV ёки JSON файл</label>
+            <input id="file" type="file" name="file" accept=".log,.txt,.csv,.json" required>
+            <button type="submit">Таҳлил қилиш</button>
+        </form>
+        <p class="hint">Максимал ҳажм: .env файлидаги MAX_UPLOAD_SIZE_MB бўйича.</p>
+    </div>
+</section>
+
+<section class="grid-3">
+    <div class="card mini">
+        <h3>1. Далил қабул қилиш</h3>
+        <p>Лог ёки журнал файли юкланади ва асл ҳолати сақланади.</p>
+    </div>
+    <div class="card mini">
+        <h3>2. Хеш ва хавф таҳлили</h3>
+        <p>SHA-256 ҳисобланади, brute-force, unauthorized access, SQLi ва бошқа белгилар текширилади.</p>
+    </div>
+    <div class="card mini">
+        <h3>3. AI хулоса</h3>
+        <p>OpenAI API орқали терговчи учун тушунарли эксперт хулоса тайёрланади.</p>
+    </div>
+</section>
+
+{% if recent_items %}
+<section class="card">
+    <div class="section-head">
+        <h2>Сўнгги таҳлиллар</h2>
+        <a class="button ghost" href="/history">Барчасини кўриш</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Файл</th>
+                <th>Хавф</th>
+                <th>Балл</th>
+                <th>Вақт</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for item in recent_items %}
+            <tr>
+                <td>{{ item.id }}</td>
+                <td>{{ item.filename }}</td>
+                <td><span class="badge risk-{{ item.risk_level }}">{{ item.risk_level }}</span></td>
+                <td>{{ item.risk_score }}</td>
+                <td>{{ item.upload_time }}</td>
+                <td><a href="/evidence/{{ item.id }}">Кўриш</a></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

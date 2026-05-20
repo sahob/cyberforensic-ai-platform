@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Таҳлиллар тарихи | CyberForensic AI Platform{% endblock %}
+{% block content %}
+<section class="card">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Архив</p>
+            <h1>Таҳлиллар тарихи</h1>
+        </div>
+        <a class="button ghost" href="/">Янги таҳлил</a>
+    </div>
+    {% if items %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Файл</th>
+                <th>Хавф даражаси</th>
+                <th>Балл</th>
+                <th>Вақт</th>
+                <th>SHA-256</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.id }}</td>
+                <td>{{ item.filename }}</td>
+                <td><span class="badge">{{ item.risk_level }}</span></td>
+                <td>{{ item.risk_score }}</td>
+                <td>{{ item.upload_time }}</td>
+                <td><code class="hash-short">{{ item.file_hash[:16] }}...</code></td>
+                <td><a href="/evidence/{{ item.id }}">Кўриш</a></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="muted">Ҳозирча таҳлиллар мавжуд эмас.</p>
+    {% endif %}
+</section>
+{% endblock %}

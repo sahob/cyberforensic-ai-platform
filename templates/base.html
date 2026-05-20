@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CyberForensic AI Platform{% endblock %}</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-mark">CF</span>
+        <div>
+            <strong>CyberForensic AI Platform</strong>
+            <small>Рақамли далилларни интеллектуал таҳлил қилиш платформаси</small>
+        </div>
+    </div>
+    <nav>
+        <a href="/">Таҳлил</a>
+        <a href="/history">Тарих</a>
+        <a href="/health">Health</a>
+    </nav>
+</header>
+
+<main class="page">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <p>GitHub + OpenAI API + Render асосида ишлаб чиқилган магистрлик иши MVP платформаси.</p>
+</footer>
+</body>
+</html>

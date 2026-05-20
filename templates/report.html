@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Forensic Report #{{ result.id }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.55; margin: 40px; color: #111827; }
+        h1, h2 { color: #1d3557; }
+        .box { border: 1px solid #d1d5db; padding: 16px; border-radius: 8px; margin: 16px 0; }
+        code { word-break: break-all; background: #f3f4f6; padding: 2px 4px; }
+        pre { white-space: pre-wrap; background: #f8fafc; padding: 16px; border-radius: 8px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #d1d5db; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+<h1>Рақамли криминалистика ҳисоботи</h1>
+<p><strong>Evidence ID:</strong> {{ result.id }}</p>
+<p><strong>Файл номи:</strong> {{ result.filename }}</p>
+<p><strong>Юкланган вақт:</strong> {{ result.upload_time }}</p>
+<p><strong>Файл тури:</strong> {{ result.file_type }}</p>
+<p><strong>Файл ҳажми:</strong> {{ result.file_size }} байт</p>
+<p><strong>SHA-256:</strong> <code>{{ result.file_hash }}</code></p>
+
+<div class="box">
+    <h2>Хавф баҳоси</h2>
+    <p><strong>Даража:</strong> {{ result.risk_level }}</p>
+    <p><strong>Балл:</strong> {{ result.risk_score }}/100</p>
+</div>
+
+<h2>Аниқланган индикаторлар</h2>
+{% if result.indicators %}
+<table>
+    <thead><tr><th>Номи</th><th>Тавсифи</th><th>Даража</th><th>Балл</th></tr></thead>
+    <tbody>
+    {% for item in result.indicators %}
+    <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.description }}</td>
+        <td>{{ item.severity }}</td>
+        <td>{{ item.score }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Аниқ хавф индикаторлари топилмади.</p>
+{% endif %}
+
+<h2>AI эксперт хулосаси</h2>
+<pre>{{ result.ai_analysis }}</pre>
+
+<h2>Лог preview</h2>
+<pre>{{ result.parsed_preview }}</pre>
+</body>
+</html>

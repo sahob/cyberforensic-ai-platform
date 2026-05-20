@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Натижа | CyberForensic AI Platform{% endblock %}
+{% block content %}
+<section class="card">
+    <div class="result-header">
+        <div>
+            <p class="eyebrow">Таҳлил натижаси</p>
+            <h1>{{ result.filename }}</h1>
+            <p class="muted">Юкланган вақт: {{ result.upload_time }}</p>
+        </div>
+        <div class="score-card">
+            <span>Хавф даражаси</span>
+            <strong>{{ result.risk_level }}</strong>
+            <small>{{ result.risk_score }}/100</small>
+        </div>
+    </div>
+
+    <div class="meta-grid">
+        <div><span>Evidence ID</span><strong>{{ result.id }}</strong></div>
+        <div><span>Файл тури</span><strong>{{ result.file_type }}</strong></div>
+        <div><span>Файл ҳажми</span><strong>{{ result.file_size }} байт</strong></div>
+    </div>
+
+    <div class="hash-box">
+        <span>SHA-256 хеш</span>
+        <code>{{ result.file_hash }}</code>
+    </div>
+
+    <div class="actions">
+        <a class="button" href="/report/{{ result.id }}">HTML ҳисоботни юклаш</a>
+        <a class="button ghost" href="/">Янги файл таҳлил қилиш</a>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Аниқланган индикаторлар</h2>
+    {% if result.indicators %}
+    <div class="indicator-list">
+        {% for item in result.indicators %}
+        <div class="indicator">
+            <strong>{{ item.name }}</strong>
+            <span>{{ item.severity }} · {{ item.score }} балл</span>
+            <p>{{ item.description }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="muted">Аниқ хавф индикаторлари топилмади.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>OpenAI асосида эксперт хулосаси</h2>
+    <pre class="analysis">{{ result.ai_analysis }}</pre>
+</section>
+
+<section class="card">
+    <h2>Файлдан қисқа preview</h2>
+    <pre class="preview">{{ result.parsed_preview }}</pre>
+</section>
+{% endblock %}
